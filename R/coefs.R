@@ -38,10 +38,12 @@
 #' reports model-estimated means in the \code{Estimate} column. This is done so all
 #' n paths in the corresponding path diagram have assignable values.
 #' 
-#' The means are generated using function \code{emmeans} in the \code{emmeans} package. 
-#' Pairwise contrasts are further conducted among all levels using the default  
-#' correction for multiple testing. The results of those comparisons are given in the 
-#' significance codes (e.g., "a", "b", "ab") as reported in the \code{multcomp::cld} function.
+#' The means are generated using function \code{emmeans} in the \code{emmeans} package,
+#' on the scale of the linear predictor (i.e., the link scale for GLMs), and are listed
+#' in increasing order. For each level, \code{Crit.Value} is the estimated mean divided by
+#' its standard error, and \code{P.Value} is a two-sided test of whether that mean differs
+#' from zero, using the degrees of freedom reported by \code{emmeans} (a z-test when these
+#' are infinite). 
 #' 
 #' For non-linear variables (i.e., smoothing functions from \code{mgcv::gam}), there are
 #' no linear estimates reported.
@@ -67,7 +69,7 @@
 #' "Standardized Coefficients in Regression and Structural Models with Binary Outcomes." 
 #' Ecosphere 9(6): e02283.
 #' 
-#' @seealso \code{\link[car]{Anova}}, \code{\link[emmeans]{emmeans}}, \code{\link[multcomp]{cld}}
+#' @seealso \code{\link[car]{Anova}}, \code{\link[emmeans]{emmeans}}
 #'  
 #' @examples 
 #' mod <- psem(
@@ -299,9 +301,13 @@ handleCategoricalCoefs <- function(ret, model, data, test.statistic = "F", test.
     
     for(i in catVars) {
       
-      meanFacts <- suppressMessages(lapply(i, function(v) 
+      meanFacts <- suppressMessages(lapply(i, function(v) {
         
-        multcomp::cld(emmeans::emmeans(model, specs = v, data = data))))
+        m <- as.data.frame(summary(emmeans::emmeans(model, specs = v, data = data)))
+        
+        m[order(m$emmean), , drop = FALSE]
+        
+      } ) )
       
       meanFacts <- lapply(meanFacts, function(m) {
         

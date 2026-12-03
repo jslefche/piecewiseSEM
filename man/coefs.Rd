@@ -75,10 +75,12 @@ deviance). Because n-1 coefficients are reported for n levels, the output instea
 reports model-estimated means in the \code{Estimate} column. This is done so all
 n paths in the corresponding path diagram have assignable values.
 
-The means are generated using function \code{emmeans} in the \code{emmeans} package. 
-Pairwise contrasts are further conducted among all levels using the default  
-correction for multiple testing. The results of those comparisons are given in the 
-significance codes (e.g., "a", "b", "ab") as reported in the \code{multcomp::cld} function.
+The means are generated using function \code{emmeans} in the \code{emmeans} package,
+on the scale of the linear predictor (i.e., the link scale for GLMs), and are listed
+in increasing order. For each level, \code{Crit.Value} is the estimated mean divided by
+its standard error, and \code{P.Value} is a two-sided test of whether that mean differs
+from zero, using the degrees of freedom reported by \code{emmeans} (a z-test when these
+are infinite). 
 
 For non-linear variables (i.e., smoothing functions from \code{mgcv::gam}), there are
 no linear estimates reported.
@@ -100,7 +102,7 @@ Grace, J.B., Johnson, D.A., Lefcheck, J.S., and Byrnes, J.E.
 Ecosphere 9(6): e02283.
 }
 \seealso{
-\code{\link[car]{Anova}}, \code{\link[emmeans]{emmeans}}, \code{\link[multcomp]{cld}}
+\code{\link[car]{Anova}}, \code{\link[emmeans]{emmeans}}
 }
 \author{
 Jon Lefcheck <jslefche@gmail.com>, Jim Grace
