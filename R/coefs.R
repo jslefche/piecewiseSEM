@@ -435,11 +435,11 @@ stdCoefs <- function(modelList, data = NULL, standardize = "scale", standardize.
       
       idx <- sapply(numVars, function(x) {
         
-        if(grepl("\\:", x)) x <- strsplit(x, ":")[[1]]
+        v <- gsub("(,.*)", "", sapply(strsplit(x, ":")[[1]], stripTransformations))
         
-        coln <- all_vars_notrans(formula(i))
-
-        !any(sapply(data[, unname(coln[which(names(coln) %in% numVars)]), drop = FALSE], class) %in% c("character", "factor"))
+        v <- v[v %in% colnames(data)]
+        
+        !any(vapply(data[, v, drop = FALSE], function(col) is.factor(col) || is.character(col), logical(1)))
         
       } )
       
