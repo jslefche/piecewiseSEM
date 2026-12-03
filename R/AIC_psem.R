@@ -115,8 +115,8 @@ AIC.psem <- function(object, ..., AIC.type = "loglik", aicc = FALSE) {
     
   }
   
-  if(aicc == FALSE) ret <- subset(ret, select = -c(AICc))
-
+  if(aicc == FALSE) ret <- ret[, names(ret) != "AICc", drop = FALSE]
+  
   return(ret)
   
 }

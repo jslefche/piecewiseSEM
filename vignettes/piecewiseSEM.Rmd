@@ -6,7 +6,7 @@ output:
   rmarkdown::html_vignette:
     toc: true
 vignette: >
-  %\VignetteIndexEntry{piecewiseSEM}
+  %\VignetteIndexEntry{piecewiseSEM: Piecewise Structural Equation Modeling in R}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

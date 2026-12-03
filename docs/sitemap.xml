@@ -6,6 +6,7 @@
 <url><loc>/index.html</loc></url>
 <url><loc>/news/index.html</loc></url>
 <url><loc>/reference/AIC.psem.html</loc></url>
+<url><loc>/reference/AICc_model.html</loc></url>
 <url><loc>/reference/AIC_psem.html</loc></url>
 <url><loc>/reference/all.vars.merMod.html</loc></url>
 <url><loc>/reference/all.vars_notrans.html</loc></url>
@@ -42,6 +43,7 @@
 <url><loc>/reference/findbars.lme.html</loc></url>
 <url><loc>/reference/fisherC.html</loc></url>
 <url><loc>/reference/fixCatDir.html</loc></url>
+<url><loc>/reference/fixMatrixDir.html</loc></url>
 <url><loc>/reference/formatpsem.html</loc></url>
 <url><loc>/reference/get.basis.set.html</loc></url>
 <url><loc>/reference/get.dag.html</loc></url>

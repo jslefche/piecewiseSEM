@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">piecewiseSEM</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.3.1</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.3.2</span>
       </span>
     </div>
 
@@ -117,8 +117,8 @@ informing the relationship) to derive a P-value.</p>
 <span class="r-in"><span><span class="co"># Look at correlated error between x1 and x2</span></span></span>
 <span class="r-in"><span><span class="co"># (exogenous)</span></span></span>
 <span class="r-in"><span><span class="fu">cerror</span><span class="op">(</span><span class="va">x1</span> <span class="op"><a href="grapes-twiddle-twiddle-grapes.html">%~~%</a></span> <span class="va">x2</span>, <span class="va">sem</span>, <span class="va">dat</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Response Predictor   Estimate Std.Error DF Crit.Value   P.Value </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> df     ~~x1      ~~x2 -0.1203926        NA 48  -0.840216 0.4049531 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Response Predictor  Estimate Std.Error DF Crit.Value   P.Value </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> df     ~~x1      ~~x2 -0.148979        NA 48  -1.043805 0.3018042 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Same as cor.test</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span><span class="va">dat</span>, <span class="fu"><a href="https://rdrr.io/r/stats/cor.test.html" class="external-link">cor.test</a></span><span class="op">(</span><span class="va">x1</span>, <span class="va">x2</span><span class="op">)</span><span class="op">)</span></span></span>
@@ -126,13 +126,13 @@ informing the relationship) to derive a P-value.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	Pearson's product-moment correlation</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> data:  x1 and x2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> t = -0.84022, df = 48, p-value = 0.405</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> t = -1.0438, df = 48, p-value = 0.3018</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> alternative hypothesis: true correlation is not equal to 0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 95 percent confidence interval:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  -0.3858114  0.1634319</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  -0.4103119  0.1349655</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> sample estimates:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        cor </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> -0.1203926 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       cor </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -0.148979 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Look at correlatde error between x1 and y1</span></span></span>
@@ -147,13 +147,13 @@ informing the relationship) to derive a P-value.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 	Pearson's product-moment correlation</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> data:  y1 and x1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> t = -0.91341, df = 48, p-value = 0.3656</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> t = -0.50298, df = 48, p-value = 0.6173</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> alternative hypothesis: true correlation is not equal to 0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 95 percent confidence interval:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  -0.3946960  0.1532138</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  -0.3438266  0.2101751</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> sample estimates:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        cor </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> -0.1307082 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         cor </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -0.07240863 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Specify in psem</span></span></span>
@@ -176,7 +176,7 @@ informing the relationship) to derive a P-value.</p>
 </div>
 
 <div class="pkgdown">
-  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.3.</p>
+  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
       </footer></div>

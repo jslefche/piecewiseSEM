@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">piecewiseSEM</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.3.1</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.3.2</span>
       </span>
     </div>
 
@@ -134,10 +134,12 @@ predicted (on the original or 'response' scale) values of y.</p></li>
 deviance). Because n-1 coefficients are reported for n levels, the output instead
 reports model-estimated means in the <code>Estimate</code> column. This is done so all
 n paths in the corresponding path diagram have assignable values.</p>
-<p>The means are generated using function <code>emmeans</code> in the <code>emmeans</code> package.
-Pairwise contrasts are further conducted among all levels using the default
-correction for multiple testing. The results of those comparisons are given in the
-significance codes (e.g., "a", "b", "ab") as reported in the <code><a href="https://rdrr.io/pkg/multcomp/man/cld.html" class="external-link">multcomp::cld</a></code> function.</p>
+<p>The means are generated using function <code>emmeans</code> in the <code>emmeans</code> package,
+on the scale of the linear predictor (i.e., the link scale for GLMs), and are listed
+in increasing order. For each level, <code>Crit.Value</code> is the estimated mean divided by
+its standard error, and <code>P.Value</code> is a two-sided test of whether that mean differs
+from zero, using the degrees of freedom reported by <code>emmeans</code> (a z-test when these
+are infinite).</p>
 <p>For non-linear variables (i.e., smoothing functions from <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html" class="external-link">mgcv::gam</a></code>), there are
 no linear estimates reported.</p>
     </div>
@@ -149,7 +151,7 @@ Ecosphere 9(6): e02283.</p>
     </div>
     <div id="see-also">
     <h2>See also</h2>
-    <div class="dont-index"><p><code><a href="https://rdrr.io/pkg/car/man/Anova.html" class="external-link">Anova</a></code>, <code><a href="https://rvlenth.github.io/emmeans/reference/emmeans.html" class="external-link">emmeans</a></code>, <code><a href="https://rdrr.io/pkg/multcomp/man/cld.html" class="external-link">cld</a></code></p></div>
+    <div class="dont-index"><p><code><a href="https://rdrr.io/pkg/car/man/Anova.html" class="external-link">Anova</a></code>, <code><a href="https://rvlenth.github.io/emmeans/reference/emmeans.html" class="external-link">emmeans</a></code></p></div>
     </div>
     <div id="author">
     <h2>Author</h2>
@@ -185,7 +187,7 @@ Ecosphere 9(6): e02283.</p>
 </div>
 
 <div class="pkgdown">
-  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.3.</p>
+  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
       </footer></div>

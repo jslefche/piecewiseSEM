@@ -5,8 +5,14 @@ editor_options:
 ---
 
 ## Version 2.3.2 Release Notes
+
+-   Added support for two-column logistic regression (i.e., `cbind()`)
 -   Fixed `summary()` and `LLchisq()` failing for models without a log-likelihood
     e.g., quasi-likelihood. Now returns NA and warning
+-   Fixed `coefs()` and tests of directed separation failing with "No variable 
+    named in the reference grid" for models with a categorical (factor) response
+-   Fixed "attempt to select less than one element" error in tests of directed separation
+    when a categorical response was paired with an exogenous variable
 -   Removed the multcomp dependency; `coefs()` no longer calls `multcomp::cld()`,
     and the documentation now describes the test reported for each level of a 
     categorical predictor

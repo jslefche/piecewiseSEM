@@ -25,17 +25,20 @@ devtools::build(".")
 
 devtools::check_built(".")
 
-# Check on R-hub
+# Check on R-devel
+devtools::check_win_devel()
 
 # devtools::spell_check()
 
 # devtools::check_rhub("piecewiseSEM")
 
-# check_win_devel()
+# Check package dependencies
+tools::package_dependencies("piecewiseSEM", reverse = TRUE,
+  which = c("Depends", "Imports", "LinkingTo", "Suggests"), db = available.packages())
 
 #-----Examples------------------------------------------------------------------
 
-#run_examples(piecewiseSEM) 
+# run_examples(piecewiseSEM) 
 
 library(piecewiseSEM)
 
