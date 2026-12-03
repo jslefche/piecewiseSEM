@@ -14,7 +14,7 @@ all_vars_merMod <- function(formula.) {
 
       if(any(grepl("\\|", n)))
 
-        all.vars(lme4::nobars(formula.)) else
+        all.vars(reformulas::nobars(formula.)) else
 
           all.vars(formula.)
 
@@ -32,7 +32,7 @@ all_vars_notrans <- function(formula.) {
   
   if(inherits(formula., "formula")) {
     
-    if(any(grepl("\\|", formula.))) formula. <- lme4::nobars(formula.)
+    if(any(grepl("\\|", formula.))) formula. <- reformulas::nobars(formula.)
     
     formula. <- all_vars_trans(formula.)
     
@@ -70,7 +70,7 @@ all_vars_trans <- function(formula., smoothed = FALSE) {
     
     if(formula.[[3]] == 1) ret <- deparse(formula.[[2]]) else {
       
-      if(any(grepl("\\|", formula.))) formula. <- lme4::nobars(formula.)
+      if(any(grepl("\\|", formula.))) formula. <- reformulas::nobars(formula.)
       
       ret <- c(rownames(attr(terms(formula.), "factors"))[1], labels(terms(formula.)))
       
@@ -384,7 +384,7 @@ GetOLRE <- function(sigma, model, X, data, RE = c("all", "RE", "OLRE")) {
     
     if(is.null(X)) X <- model.matrix(model)
     
-    rand <- sapply(lme4::findbars(formula(model)), function(x) as.character(x)[3])
+    rand <- sapply(reformulas::findbars(formula(model)), function(x) as.character(x)[3])
     
     rand <- rand[!duplicated(rand)] 
     
@@ -480,10 +480,10 @@ isSig <- function(p) {
 
 }
 
-#' Recompute P-values using Kenward-Rogers approximation
-#' 
-#' @keywords internal
-#' 
+# Recompute P-values using Kenward-Rogers approximation
+# 
+# @keywords internal
+# 
 # KRp <- function(model, vars, data, intercepts = FALSE) {
 # 
 #   # if(any(grepl("\\*", all_vars_notrans(formula(model)))) & !all(grepl("\\*", vars))) {
@@ -554,7 +554,7 @@ listFormula <- function(modelList, formulas = 0) {
 
   fList <- lapply(modelList, function(i) if(any(class(i) %in% c("formula.cerror"))) i else formula(i) )
 
-  fList <- lapply(fList, lme4::nobars)
+  fList <- lapply(fList, reformulas::nobars)
 
   return(fList)
 
@@ -572,7 +572,7 @@ nObs <- function(object, ...) if(any(class(object) %in% c("phylolm", "phyloglm",
 #' 
 onlyBars <- function(formula., slopes = TRUE) {
 
-  f <- lme4::findbars(formula.)
+  f <- reformulas::findbars(formula.)
 
   if(slopes == TRUE) paste(sapply(f, function(x) paste0("(", deparse(x), ")")), collapse = " + ") else {
 
@@ -591,6 +591,8 @@ onlyBars <- function(formula., slopes = TRUE) {
 #' @keywords internal
 #' 
 #' @method print attr
+#' 
+#' @exportS3Method NULL
 #' 
 print.attr <- function(x, ...) {
 

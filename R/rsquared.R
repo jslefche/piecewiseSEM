@@ -241,10 +241,10 @@ rsquared.glm <- function(model, method = "nagelkerke") {
   
 }
 
-#' R^2 for phylolm objects
-#' 
-#' @keywords internal
-#' 
+# R^2 for phylolm objects
+# 
+# @keywords internal
+# 
 # rsquared.phylolm <- function(model) {
 # 
 #   family. <- ifelse(class(model) == "phylolm", "gaussian", model$method)
@@ -493,7 +493,7 @@ rsquared.negbin <- function(model, method = "trigamma") {
 
   sigma <- unclass(lme4::VarCorr(model))
 
-  rand <- sapply(lme4::findbars(formula(model)), function(x) as.character(x)[3])
+  rand <- sapply(reformulas::findbars(formula(model)), function(x) as.character(x)[3])
 
   rand <- rand[!duplicated(rand)]
 
