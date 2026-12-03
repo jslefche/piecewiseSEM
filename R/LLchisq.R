@@ -116,7 +116,7 @@ getSatModels <- function(b, modelList, data) {
     
     model <- modelList[[i]]
     
-    y <- all_vars_trans(model)[1]
+    y <- all_vars_trans(model, smoothed = TRUE)[1]
     
     newVars <- na.omit(unlist(lapply(b, function(x) if(x[2] == y) x[-c(2)] else NA)))
     

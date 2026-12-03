@@ -88,6 +88,8 @@ basisSet <- function(modelList, direction = NULL, interactions = FALSE) {
 
     b <- fixCatDir(b, modelList)
     
+    b <- fixMatrixDir(b)
+    
     if(!is.null(direction)) b <- specifyDir(b, direction)
 
     # b <- replaceTrans(modelList, b, amat)
@@ -110,7 +112,7 @@ filterExisting <- function(b, modelList) {
   
   b <- lapply(b, function(i) {
 
-    f <- formulaList[sapply(formulaList, function(x) all_vars_trans(x)[1] == i[1])]
+    f <- formulaList[sapply(formulaList, function(x) all_vars_trans(x, smoothed = TRUE)[1] == i[1])]
 
     if(any(sapply(f, function(x) any(all_vars_trans(x)[-1] %in% i[2])))) NULL else i
 
@@ -310,65 +312,49 @@ reverseAddVars <- function(b, modelList, amat) {
 #' @keywords internal
 #' 
 reverseNonLin <- function(b, modelList, amat) {
-
+  
   if(length(b) > 0) {
-
+    
     modelList <- removeData(modelList, formulas = 1)
-
+    
     formulaList <- listFormula(modelList, formulas = 1)
-
+    
     names(b) <- 1:length(b)
-
+    
     idx <- which(colSums(amat[colSums(amat) == 0, , drop = FALSE]) > 0)
-
+    
     idx <- idx[!idx %in% which(colSums(amat[!colSums(amat) == 0, , drop = FALSE]) > 0)]
-
+    
     idx <- names(idx)
-
-    idm <- sapply(formulaList, function(i) all_vars_trans(i)[1] %in% idx)
-
-    idm <- idm[
-
-      sapply(modelList[idm], function(x) {
-
-        family. <- try(family(x), silent = TRUE)
-
-        if(inherits(family., "try-error") | all(is.na(family.))) FALSE else
-
-          if(family.$family == "gaussian") FALSE else
-
-            TRUE
-
-    } ) ]
-
-    if(length(idm) > 0) {
-
-      if(any(sapply(modelList[idm], function(x) family(x)$family != "gaussian"))) {
-
-        idf <- idx[sapply(modelList[idm], function(x) family(x)$family != "gaussian")]
-
-        if(length(idf) > 0) {
-
-          b <- append(b, lapply(b[sapply(b, function(x) x[2] %in% idf)], function(i)
-
-            c(i[2], i[1], i[-(1:2)]) )
-
-            )
-
-        }
-
-      }
-
+    
+    resp <- sapply(formulaList, function(x) all_vars_trans(x, smoothed = TRUE)[1])
+    
+    nonGauss <- sapply(modelList, function(x) {
+      
+      family. <- try(family(x), silent = TRUE)
+      
+      if(inherits(family., "try-error") || !is.list(family.) || is.null(family.$family)) FALSE else
+        
+        family.$family != "gaussian"
+      
+    } )
+    
+    idf <- resp[resp %in% idx & nonGauss]
+    
+    if(length(idf) > 0) {
+      
+      b <- append(b, lapply(b[sapply(b, function(x) x[2] %in% idf)], function(i)
+        
+        c(i[2], i[1], i[-(1:2)]) ) )
+      
     }
-
-    r <- sapply(formulaList, function(x) all_vars_trans(x)[1])
-
-    b <- b[sapply(b, function(x) any(x[2] %in% r))]
-
+    
+    b <- b[sapply(b, function(x) any(x[2] %in% resp))]
+    
   }
-
+  
   return(b)
-
+  
 }
 
 #' Remove duplicate items from the basis set whose direction is not a priori specified
@@ -435,29 +421,41 @@ flipOne <- function(rel, arrow, b) {
 #' 
 fixCatDir <- function(b, modelList) {
   
+  data <- as.data.frame(modelList$data)
+  
+  r <- sapply(listFormula(modelList, formulas = 1), function(x) all_vars_trans(x, smoothed = TRUE)[1])
+  
   b <- lapply(b, function(i) {
     
-    var <- i[2]
+    var <- gsub(".*\\((.*)\\).*", "\\1", i[2])
     
-    var <- gsub(".*\\((.*)\\).*", "\\1", var)
-    
-    data <- as.data.frame(modelList$data)
-    
-    if(class(data[, var]) %in% c("factor", "character")) {
+    if(var %in% colnames(data) && (is.factor(data[[var]]) || is.character(data[[var]])) && i[1] %in% r) {
       
-      var1 <- i[1]
+      i[1:2] <- c(var, i[1])
       
-      i[1] <- var
-      
-      i[2] <- var1
-      
-    } 
+    }
     
     return(i)
     
   } )
   
   return(b)
+  
+}
+
+#' Orient claims so a two-column binomial response, cbind(successes, failures), is never a predictor
+#' 
+#' @keywords internal
+#' 
+fixMatrixDir <- function(b) {
+  
+  b <- lapply(b, function(i) 
+    
+    if(grepl("^cbind\\(", i[1]) && !grepl("^cbind\\(", i[2])) c(i[2], i[1], i[-(1:2)]) else i
+    
+  )
+  
+  b[!duplicated(b)]
   
 }
 

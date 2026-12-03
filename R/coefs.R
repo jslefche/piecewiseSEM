@@ -257,7 +257,7 @@ getCoefficients <- function(model, data = NULL, test.statistic = "F", test.type 
   ret <- cbind(ret, isSig(ret[, 5]))
 
   ret <- data.frame(
-    Response = all_vars_trans(listFormula(list(model))[[1]])[1],
+    Response = all_vars_trans(listFormula(list(model))[[1]], smoothed = TRUE)[1],
     Predictor = rownames(ret),
     ret
   )
@@ -295,7 +295,7 @@ handleCategoricalCoefs <- function(ret, model, data, test.statistic = "F", test.
   
   mf <- model.frame(f, data)
   
-  catVars <- names(mf)[sapply(mf, class) %in% c("factor", "character")]
+  catVars <- names(mf)[-1][vapply(mf[-1], function(x) is.factor(x) || is.character(x), logical(1))]
   
   if(length(catVars) == 0) return(ret) else {
     

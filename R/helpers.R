@@ -155,6 +155,10 @@ dataTrans <- function(formula., data) {
   
   trans <- all_vars_trans(formula.)
   
+  if(inherits(formula., "formula") && grepl("^cbind\\(", deparse(formula.[[2]])))
+    
+    trans <- c(all.vars(formula.[[2]]), trans[-1])
+  
   trans <- unlist(strsplit(trans, "\\:"))
   
   trans <- trans[!duplicated(trans)]
