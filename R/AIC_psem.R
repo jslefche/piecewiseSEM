@@ -44,7 +44,7 @@ AIC_psem <- function(modelList, AIC.type = "loglik",
     
     aic <- sum(sapply(modelList, AIC))
     
-    aicc <- sum(sapply(modelList, MuMIn::AICc))
+    aicc <- sum(sapply(modelList, AICc_model))
     
   } else if(AIC.type == "dsep") {
     
@@ -116,5 +116,25 @@ AIC.psem <- function(object, ..., AIC.type = "loglik", aicc = FALSE) {
   if(aicc == FALSE) ret <- subset(ret, select = -c(AICc))
 
   return(ret)
+  
+}
+
+#' AICc for a single model (replaces MuMIn::AICc)
+#'
+#' @keywords internal
+#'
+AICc_model <- function(model) {
+  
+  ll <- logLik(model)
+  
+  k <- attr(ll, "df")
+  
+  n <- attr(ll, "nall")
+  
+  if(is.null(n)) n <- attr(ll, "nobs")
+  
+  if(is.null(n)) n <- nObs(model)
+  
+  -2 * as.numeric(ll) + 2 * k * (1 + (k + 1) / (n - k - 1))
   
 }
