@@ -5,6 +5,8 @@ editor_options:
 ---
 
 ## Version 2.3.2 Release Notes
+-   Fixed `summary()` and `LLchisq()` failing for models without a log-likelihood
+    e.g., quasi-likelihood. Now returns NA and warning
 -   Removed the multcomp dependency; `coefs()` no longer calls `multcomp::cld()`,
     and the documentation now describes the test reported for each level of a 
     categorical predictor

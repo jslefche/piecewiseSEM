@@ -59,6 +59,14 @@ LLchisq <- function(modelList, basis.set = NULL, direction = NULL, interactions 
     
     M2 <- sapply(satModelList, logLik)
     
+    if(any(is.na(c(M1, M2)))) {
+      
+      warning("Log-likelihoods are not available for one or more models, so Chi-squared test cannot be computed. Use Fisher's C instead.", call. = FALSE)
+      
+      return(data.frame(Chisq = NA, df = NA, P.Value = NA))
+      
+    }
+    
     M_diff <- M1 - M2
     
     if(conserve == TRUE) {

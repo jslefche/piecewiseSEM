@@ -46,6 +46,8 @@ AIC_psem <- function(modelList, AIC.type = "loglik",
     
     aicc <- sum(sapply(modelList, AICc_model))
     
+    if(is.na(aic)) warning("Log-likelihoods are not available for one or more models. Use AIC.type = \"dsep\" instead.", call. = FALSE)
+    
   } else if(AIC.type == "dsep") {
     
     if(missing(Cstat)) Cstat <- fisherC(modelList, add.claims, basis.set, direction, conserve, conditional, .progressBar)
