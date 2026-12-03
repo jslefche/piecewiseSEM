@@ -2,19 +2,11 @@
 % Please edit documentation in R/helpers.R
 \name{listFormula}
 \alias{listFormula}
-\title{Recompute P-values using Kenward-Rogers approximation}
+\title{Get list of formula from a `psem` object}
 \usage{
 listFormula(modelList, formulas = 0)
 }
 \description{
-Recompute P-values using Kenward-Rogers approximation
+Get list of formula from a `psem` object
 }
-\keyword{Get}
-\keyword{`psem`}
-\keyword{a}
-\keyword{formula}
-\keyword{from}
 \keyword{internal}
-\keyword{list}
-\keyword{object}
-\keyword{of}

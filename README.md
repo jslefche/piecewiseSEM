@@ -1,8 +1,8 @@
 # piecewiseSEM: Piecewise Structural Equation Modeling in R
 [![CRAN\_Status\_Badge](http://www.r-pkg.org/badges/version/piecewiseSEM)](https://cran.r-project.org/package=piecewiseSEM)
 
-## Version 2.3.1
-## Last updated: 02 September 2025
+## Version 2.3.2
+## Last updated: 03 December 2026
 
 ## To install
 

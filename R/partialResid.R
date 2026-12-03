@@ -292,6 +292,8 @@ getResidModels <- function(vars, modelList, data) {
 #' 
 #' @keywords internal
 #' 
+#' @exportS3Method NULL
+#' 
 resid.lme <- function(model) {
   
   if(any(class(model) %in% c("lme", "glmmPQL"))) {

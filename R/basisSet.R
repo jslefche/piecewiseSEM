@@ -228,11 +228,11 @@ removeCerror <- function(b, modelList) {
 
 }
 
-#' Replace transformations in the basis set by cycling through neighbors and applying
-#' transformations in order of how variables are treated in the child nearest to current node
-#' 
-#' @keywords internal
-#' 
+# Replace transformations in the basis set by cycling through neighbors and applying
+# transformations in order of how variables are treated in the child nearest to current node
+# 
+# @keywords internal
+#
 # replaceTrans <- function(modelList, b, amat) {
 #
 #   if(length(b) > 0) {

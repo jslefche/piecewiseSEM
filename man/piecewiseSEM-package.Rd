@@ -18,9 +18,9 @@ classes include: \code{lm, glm, gls, Sarlm, lme, glmmPQL, lmerMod, merModLmerTes
 glmerMod, glmmTMB, gam}.
 
 \tabular{ll}{ Package: \tab piecewiseSEM\cr Type: \tab Package\cr Version:
-\tab 2.3.1\cr Date: \tab 2025-09-02\cr Depends: \tab R (>= 4.5.0), car,
-DiagrammeR, emmeans, igraph, lme4, multcomp, MuMIn, MASS, methods, nlme\cr 
-License: \tab MIT\cr } The primary functions in the package are \code{\link{psem}} 
+\tab 2.3.2\cr Date: \tab 2026-12-03\cr Depends: \tab R (>= 4.5.0), car,
+DiagrammeR, emmeans, igraph, lme4, MASS, methods, nlme, performance, reformulas \cr 
+License: \tab GPL-3\cr } The primary functions in the package are \code{\link{psem}} 
 which unites structural equations in a single model, and \code{summary.psem} can
 be used on an object of class \code{psem} to provide various summary statistics for 
 evaluation and interpretation.
@@ -54,7 +54,7 @@ Journal of the Royal Society Interface 14.134 (2017): 20170213.
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/jslefche/}
+  \item \url{https://jslefche.github.io/piecewiseSEM/index.html}
   \item Report bugs at \url{https://github.com/jslefche/piecewiseSEM/issues}
 }
 

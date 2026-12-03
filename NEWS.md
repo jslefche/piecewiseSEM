@@ -4,6 +4,17 @@ editor_options:
     wrap: 72
 ---
 
+## Version 2.3.2 Release Notes
+-   Removed the multcomp dependency; `coefs()` no longer calls `multcomp::cld()`,
+    and the documentation now describes the test reported for each level of a 
+    categorical predictor
+-   Removed dependency on MuMIn for AICc, which is now computed internally. This 
+    also fixes `car::Anova()` (and `coefs()`) failing on nlme `lme` models after 
+    piecewiseSEM is loaded
+-   Fixed bug with `coefs()` not returning standardized estimates for continuous 
+    variables when one or more categorical factors were in the model
+-   Fixed warning with nobars and findbars now in reformulas package
+
 ## Version 2.3.1 Release Notes
 -   Fixed issue with anchors in cross-references
 -   Updated version number to three components
