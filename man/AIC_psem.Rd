@@ -14,7 +14,8 @@ AIC_psem(
   interactions = FALSE,
   conserve = FALSE,
   conditional = FALSE,
-  .progressBar = FALSE
+  .progressBar = FALSE,
+  REML = FALSE
 )
 }
 \arguments{
@@ -43,6 +44,10 @@ Default is FALSE}
 Default is FALSE}
 
 \item{.progressBar}{an optional progress bar. Default is FALSE}
+
+\item{REML}{whether log-likelihoods of mixed models fit by REML should be used as fitted.
+Default is \code{FALSE}, which refits them by maximum likelihood (ML). Applies only to 
+\code{AIC.type = "loglik"}.}
 }
 \value{
 a data.frame of AIC, AICc, d.f., and sample size

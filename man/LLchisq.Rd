@@ -9,7 +9,8 @@ LLchisq(
   basis.set = NULL,
   direction = NULL,
   interactions = FALSE,
-  conserve = FALSE
+  conserve = FALSE,
+  REML = FALSE
 )
 }
 \arguments{
@@ -22,10 +23,13 @@ directionality of independence claims; for use in special cases (see
  \code{\link{dSep}}.}
 
 \item{interactions}{whether interactions should be included in basis set. 
-Default is FALSE}
+Default is FALSE.}
 
 \item{conserve}{Whether the most conservative log-likelihood should be returned;
 for use in special cases (see Details). Default is FALSE.}
+
+\item{REML}{whether log-likelihoods of mixed models fit by REML should be used as fitted.
+Default is \code{FALSE}, which refits them by maximum likelihood (ML).}
 }
 \value{
 a data.frame corresponding to the Chi-squared statistic, d.f., and P-value

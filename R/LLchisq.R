@@ -15,7 +15,9 @@
 #' @param conserve Whether the most conservative log-likelihood should be returned;
 #' for use in special cases (see Details). Default is FALSE.
 #' @param interactions whether interactions should be included in basis set. 
-#' Default is FALSE
+#' Default is FALSE.
+#' @param REML whether log-likelihoods of mixed models fit by REML should be used as fitted.
+#' Default is \code{FALSE}, which refits them by maximum likelihood (ML).
 #' 
 #' @return a data.frame corresponding to the Chi-squared statistic, d.f., and P-value
 #' 
@@ -39,7 +41,7 @@
 #' @export 
 #' 
 LLchisq <- function(modelList, basis.set = NULL, direction = NULL, interactions = FALSE,
-                    conserve = FALSE) {
+                    conserve = FALSE, REML = FALSE) {
   
   if(is.null(basis.set)) b <- basisSet(modelList, direction, interactions) else b <- basis.set
 
@@ -52,7 +54,9 @@ LLchisq <- function(modelList, basis.set = NULL, direction = NULL, interactions 
     if(inherits(modelList, "psem")) data <- modelList$data else data <- GetData(modelList)
     
     modelList <- removeData(modelList, formulas = 1)
-  
+    
+    if(REML == FALSE) modelList <- refitML(modelList, data)
+    
     satModelList <- getSatModels(b, modelList, data)
     
     M1 <- sapply(modelList, logLik)
@@ -144,4 +148,24 @@ getSatModels <- function(b, modelList, data) {
   } )
   
 }
-      
+  
+
+#' Refit mixed models by maximum likelihood
+#' 
+#' @keywords internal
+#' 
+refitML <- function(modelList, data) {
+  
+  lapply(modelList, function(i) {
+    
+    if(inherits(i, "lmerMod") && lme4::isREML(i)) i <- update(i, REML = FALSE, data = data)
+    
+    if(inherits(i, c("lme", "gls")) && i$method == "REML") i <- update(i, method = "ML", data = data)
+    
+    if(inherits(i, "glmmTMB") && isTRUE(i$modelInfo$REML)) i <- update(i, REML = FALSE, data = data)
+    
+    return(i)
+    
+  } )
+  
+}

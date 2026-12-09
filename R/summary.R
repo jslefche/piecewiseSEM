@@ -52,6 +52,9 @@
 #' variables (from \code{\link[car]{Anova}})
 #' @param AIC.type whether the log-likelihood \code{"loglik"} or d-sep \code{"dsep"} AIC score 
 #' should be reported. Default is \code{"loglik"}
+#' @param REML whether log-likelihoods of mixed models fit by REML should be used as fitted
+#' in the Chi-squared test and log-likelihood AIC. Default is \code{FALSE}, which refits them
+#' by maximum likelihood (ML).
 #' @param .progressBar an optional progress bar. Default is TRUE
 #' 
 #' @return The function \code{summary.psem} returns a list of summary
@@ -91,6 +94,7 @@ summary.psem <- function(object, ...,
                          test.statistic = "F", test.type = "II",
                          intercepts = FALSE,
                          AIC.type = "loglik",
+                         REML = FALSE,
                          .progressBar = TRUE) {
 
   name <- deparse(match.call()$object)
@@ -101,10 +105,10 @@ summary.psem <- function(object, ...,
 
   Cstat <- fisherC(dTable, add.claims, direction, interactions, conserve, conditioning, .progressBar)
 
-  ChiSq <- LLchisq(object, basis.set, direction, interactions, conserve)
+  ChiSq <- LLchisq(object, basis.set, direction, interactions, conserve, REML = REML)
   
-  AIC <- AIC_psem(object, AIC.type, add.claims, direction, interactions, conserve, conditioning, .progressBar)
-
+  AIC <- AIC_psem(object, AIC.type = AIC.type, Cstat = Cstat, basis.set = basis.set, direction = direction, interactions = interactions, conserve = conserve, conditional = conditioning, .progressBar = .progressBar, REML = REML)
+  
   coefficients <- coefs(object, standardize, standardize.type, test.statistic, test.type, intercepts)
 
   R2 <- rsquared(object)

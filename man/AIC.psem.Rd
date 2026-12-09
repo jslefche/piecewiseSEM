@@ -4,7 +4,7 @@
 \alias{AIC.psem}
 \title{Generic function for SEM AIC(c) score}
 \usage{
-\method{AIC}{psem}(object, ..., AIC.type = "loglik", aicc = FALSE)
+\method{AIC}{psem}(object, ..., AIC.type = "loglik", aicc = FALSE, REML = FALSE)
 }
 \arguments{
 \item{object}{a psem object}
@@ -15,6 +15,9 @@
 should be reported. Default is \code{"loglik"}}
 
 \item{aicc}{whether correction for small sample size should be applied. Default is \code{FALSE}}
+
+\item{REML}{whether log-likelihoods of mixed models fit by REML should be used as fitted.
+Default is \code{FALSE}, which refits them by maximum likelihood (ML).}
 }
 \description{
 Generic function for SEM AIC(c) score
