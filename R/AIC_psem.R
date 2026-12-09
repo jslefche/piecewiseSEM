@@ -57,7 +57,7 @@ AIC_psem <- function(modelList, AIC.type = "loglik",
     
   } else if(AIC.type == "dsep") {
     
-    if(missing(Cstat)) Cstat <- fisherC(modelList, add.claims, basis.set, direction, conserve, conditional, .progressBar)
+    if(is.null(Cstat)) Cstat <- fisherC(modelList, add.claims = add.claims, basis.set = basis.set, direction = direction, interactions = interactions, conserve = conserve, conditional = conditional, .progressBar = .progressBar)
     
     aic <- as.numeric(Cstat[1] + 2*K)
     

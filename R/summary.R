@@ -107,7 +107,7 @@ summary.psem <- function(object, ...,
 
   ChiSq <- LLchisq(object, basis.set, direction, interactions, conserve, REML = REML)
   
-  AIC <- AIC_psem(object, AIC.type, add.claims, direction, interactions, conserve, conditioning, .progressBar, REML = REML)
+  AIC <- AIC_psem(object, AIC.type = AIC.type, Cstat = Cstat, basis.set = basis.set, direction = direction, interactions = interactions, conserve = conserve, conditional = conditioning, .progressBar = .progressBar, REML = REML)
   
   coefficients <- coefs(object, standardize, standardize.type, test.statistic, test.type, intercepts)
 
