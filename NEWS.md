@@ -5,9 +5,11 @@ editor_options:
 ---
 
 ## Version 2.3.3 Release Notes
--   Fixed issue in `LLchisq` where likelihoods were being extracted models fit with 
-    REML. Models are now refit with ML
-
+-   `LLchisq()`, `AIC()` and `summary()` gain `REML = FALSE` argument. Mixed models 
+    fit by REML are refit by ML before log-likelihoods are compared
+-   `summary(..., AIC.type = "dsep")` no longer errors. `AIC_psem()` now passes 
+    `conserve`, `conditional` and `interactions` to `fisherC()` correctly
+    
 ## Version 2.3.2 Release Notes
 
 -   Added support for two-column logistic regression (i.e., `cbind()`)
