@@ -4,6 +4,10 @@ editor_options:
     wrap: 72
 ---
 
+## Version 2.3.3 Release Notes
+-   Fixed issue in `LLchisq` where likelihoods were being extracted models fit with 
+    REML. Models are now refit with ML
+
 ## Version 2.3.2 Release Notes
 
 -   Added support for two-column logistic regression (i.e., `cbind()`)

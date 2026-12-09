@@ -19,6 +19,7 @@
   test.type = "II",
   intercepts = FALSE,
   AIC.type = "loglik",
+  REML = FALSE,
   .progressBar = TRUE
 )
 }
@@ -60,6 +61,10 @@ Default is FALSE}
 
 \item{AIC.type}{whether the log-likelihood \code{"loglik"} or d-sep \code{"dsep"} AIC score 
 should be reported. Default is \code{"loglik"}}
+
+\item{REML}{whether log-likelihoods of mixed models fit by REML should be used as fitted
+in the Chi-squared test and log-likelihood AIC. Default is \code{FALSE}, which refits them
+by maximum likelihood (ML).}
 
 \item{.progressBar}{an optional progress bar. Default is TRUE}
 }

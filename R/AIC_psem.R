@@ -16,6 +16,9 @@
 #' @param conditional whether the conditioning variables should be shown in the table. 
 #' Default is FALSE
 #' @param .progressBar an optional progress bar. Default is FALSE
+#' @param REML whether log-likelihoods of mixed models fit by REML should be used as fitted.
+#' Default is \code{FALSE}, which refits them by maximum likelihood (ML). Applies only to 
+#' \code{AIC.type = "loglik"}.
 #' 
 #' @return a data.frame of AIC, AICc, d.f., and sample size
 #' 
@@ -32,9 +35,13 @@
 AIC_psem <- function(modelList, AIC.type = "loglik", 
                      Cstat = NULL, add.claims = NULL, basis.set = NULL, direction = NULL, 
                      interactions = FALSE, conserve = FALSE, conditional = FALSE, 
-                     .progressBar = FALSE) {
+                     .progressBar = FALSE, REML = FALSE) {
+  
+  if(inherits(modelList, "psem")) data <- modelList$data else data <- GetData(modelList)
   
   modelList <- removeData(modelList, formulas = 1)
+  
+  if(AIC.type == "loglik" & REML == FALSE) modelList <- refitML(modelList, data)
   
   K <- do.call(sum, lapply(modelList, function(i) attr(logLik(i), "df")))
   
@@ -81,7 +88,9 @@ AIC_psem <- function(modelList, AIC.type = "loglik",
 #' @param AIC.type whether the log-likelihood \code{"loglik"} or d-sep \code{"dsep"} AIC score 
 #' should be reported. Default is \code{"loglik"}
 #' @param aicc whether correction for small sample size should be applied. Default is \code{FALSE}
-#'  
+#' @param REML whether log-likelihoods of mixed models fit by REML should be used as fitted.
+#' Default is \code{FALSE}, which refits them by maximum likelihood (ML).
+#' 
 #' @method AIC psem
 #' 
 #' @examples 
@@ -101,16 +110,16 @@ AIC_psem <- function(modelList, AIC.type = "loglik",
 #'  
 #' @export
 #' 
-AIC.psem <- function(object, ..., AIC.type = "loglik", aicc = FALSE) {
+AIC.psem <- function(object, ..., AIC.type = "loglik", aicc = FALSE, REML = FALSE) {
   
-  aicx <- AIC_psem(object, AIC.type)
+  aicx <- AIC_psem(object, AIC.type, REML = REML)
   
   if(missing(...)) ret <- aicx else {
     
     dots <- list(object, ...)
     
-    aicy <- do.call(rbind, lapply(2:length(dots), function(i) AICy <- AIC_psem(dots[[i]], AIC.type)))
-
+    aicy <- do.call(rbind, lapply(2:length(dots), function(i) AICy <- AIC_psem(dots[[i]], AIC.type, REML = REML)))
+    
     ret <- rbind(aicx, aicy)
     
   }

@@ -12,7 +12,7 @@
 #' glmerMod, glmmTMB, gam}.
 #'
 #' \tabular{ll}{ Package: \tab piecewiseSEM\cr Type: \tab Package\cr Version:
-#' \tab 2.3.2\cr Date: \tab 2026-12-03\cr Depends: \tab R (>= 4.5.0), car,
+#' \tab 2.3.3\cr Date: \tab 2026-12-09\cr Depends: \tab R (>= 4.5.0), car,
 #' DiagrammeR, emmeans, igraph, lme4, MASS, methods, nlme, performance, reformulas \cr 
 #' License: \tab GPL-3\cr } The primary functions in the package are \code{\link{psem}} 
 #' which unites structural equations in a single model, and \code{summary.psem} can
