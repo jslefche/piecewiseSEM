@@ -9,6 +9,7 @@ editor_options:
     fit by REML are refit by ML before log-likelihoods are compared
 -   `summary(..., AIC.type = "dsep")` no longer errors. `AIC_psem()` now passes 
     `conserve`, `conditional` and `interactions` to `fisherC()` correctly
+-   Fixed tests of directed separation failing for `glmmTMB()` models without random effects
     
 ## Version 2.3.2 Release Notes
 

@@ -153,9 +153,13 @@ testBasisSetElements <- function(i, b, modelList, data, conditioning, .progressB
   
   if(any(class(bMod) %in% c("lmerMod", "merModLmerTest", "lmerModLmerTest", "glmerMod", "glmmTMB"))) {
     
+    rhs <- c(rev(bnew), onlyBars(formula(bMod)))
+    
+    rhs <- rhs[nzchar(rhs)]
+    
     bNewMod <- suppressWarnings(
       update(bMod,
-             formula(paste(". ~ ", paste(rev(bnew), collapse = " + "), " + ", onlyBars(formula(bMod)))),
+             formula(paste(". ~ ", paste(rhs, collapse = " + "))),
              data = data)
     )
     
