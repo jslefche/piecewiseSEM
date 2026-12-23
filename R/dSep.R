@@ -77,7 +77,7 @@ dSep <- function(modelList, basis.set = NULL, direction = NULL, interactions = F
         
         r <- ret[which(names(b) == i), ]
         
-        r[which.min(r[, "P.Value"]), ]
+        if(all(is.na(r[, "P.Value"]))) r[1, ] else r[which.min(r[, "P.Value"]), ]
         
       } ) )
       

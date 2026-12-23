@@ -38,21 +38,68 @@ fisherC <- function(dTable, add.claims = NULL, basis.set = NULL, direction = NUL
 
     ps <- dTable$P.Value
 
+    na_claims <- if("Independ.Claim" %in% names(dTable)) {
+
+      as.character(dTable$Independ.Claim[is.na(ps)])
+
+    } else {
+
+      character(0)
+
+    }
+
     if(!is.null(add.claims)) {
 
       ps <- c(ps, add.claims)
 
       message("Fisher's C has been adjusted to include additional claims not shown in the tests of directed separation.")
 
+      if(any(is.na(add.claims))) {
+
+        add_names <- names(add.claims)[is.na(add.claims)]
+
+        if(is.null(add_names)) add_names <- rep("add.claims", sum(is.na(add.claims))) else
+          add_names[!nzchar(add_names)] <- "add.claims"
+
+        na_claims <- c(na_claims, add_names)
+
       }
 
-    if(any(ps == 0)) ps <- ps + 1e-20
+    }
 
-    Cstat <- -2 * sum(log(ps))
+    if(any(is.na(ps))) {
 
-    DF <- 2 * length(ps)
+      if(length(na_claims) > 0) {
 
-    P <- 1 - pchisq(Cstat, DF)
+        warning(paste0("P-value is NA for independence claim(s): ",
+                       paste(paste0("'", na_claims, "'"), collapse = ", "),
+                       ". Fisher's C cannot be computed."),
+                call. = FALSE)
+
+      } else {
+
+        warning("P-value is NA for one or more independence claims. Fisher's C cannot be computed.",
+                call. = FALSE)
+
+      }
+
+      Cstat <- NA_real_
+
+      DF <- 2 * length(ps)
+
+      P <- NA_real_
+
+    } else {
+
+      if(any(ps == 0)) ps <- ps + 1e-20
+
+      Cstat <- -2 * sum(log(ps))
+
+      DF <- 2 * length(ps)
+
+      P <- 1 - pchisq(Cstat, DF)
+
+    }
 
   }
 
